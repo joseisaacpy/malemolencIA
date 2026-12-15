@@ -18,6 +18,8 @@ export function buildCsp(isDev: boolean, https: boolean): string {
     "style-src 'self' 'unsafe-inline'",
     // Mesmas origens de `images.remotePatterns` no next.config.ts.
     "img-src 'self' data: blob: https://avatars.githubusercontent.com",
+    // Áudio tocado a partir de `URL.createObjectURL(file)` é `blob:`.
+    "media-src 'self' blob:",
     // `next/font/google` hospeda as fontes no próprio domínio.
     "font-src 'self'",
     "connect-src 'self'",

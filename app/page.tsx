@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+import { Button } from "@/components/ui/button";
 import { createMetadata } from "@/lib/metadata";
 import { site } from "@/nav.config";
 
@@ -11,6 +14,9 @@ export default function HomePage() {
         {site.name}
       </h1>
       <p className="text-muted-foreground text-sm">{site.description}</p>
+      <Button asChild className="mt-4">
+        <Link href="/lab">Abrir lab</Link>
+      </Button>
     </main>
   );
 }

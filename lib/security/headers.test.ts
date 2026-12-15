@@ -16,6 +16,12 @@ describe("buildCsp", () => {
   });
 });
 
+describe("buildCsp media-src", () => {
+  it("permite áudio via blob: (createObjectURL)", () => {
+    expect(buildCsp(false, true)).toContain("media-src 'self' blob:");
+  });
+});
+
 describe("buildCsp upgrade-insecure-requests", () => {
   it("liga só quando a URL do site é https", () => {
     expect(buildCsp(false, true)).toContain("upgrade-insecure-requests");
