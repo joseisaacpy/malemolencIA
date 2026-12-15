@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 import { securityHeaders } from "./lib/security/headers";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["startup-saturday-crevice.ngrok-free.dev"],
+
   images: {
     remotePatterns: [
       {
@@ -12,6 +14,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
